@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Results{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="mb-0">Analysis Results</h3>
+                    </div>
+                    <div class="card-body text-center py-5">
+                        {% if prediction == '❌ Fake Job Posting' %}
+                        <div class="result-icon fake">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <h2 class="text-danger mb-4">Fake Job Posting Detected!</h2>
+                        <div class="alert alert-danger">
+                            <strong>Warning!</strong> This job posting shows multiple characteristics of employment
+                            scams.
+                        </div>
+                        {% else %}
+                        <div class="result-icon real">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h2 class="text-success mb-4">Genuine Job Posting</h2>
+                        <div class="alert alert-success">
+                            <strong>Looks legitimate!</strong> No significant scam indicators detected.
+                        </div>
+                        {% endif %}
+
+                        <div class="mt-4">
+                            <a href="/" class="btn btn-primary">
+                                <i class="fas fa-redo me-2"></i>Analyze Another
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                {% if source == 'url' %}
+                <div class="card shadow mt-4">
+                    <div class="card-header bg-info text-white">
+                        <h4 class="mb-0">URL Analysis Details</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <h5>Text Sample Analyzed:</h5>
+                            <div class="alert alert-light pre-scrollable" style="max-height: 200px;">
+                                <small>{{ sample }}</small>
+                            </div>
+                        </div>
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            We analyzed the content from the provided URL. Some formatting may be lost during
+                            extraction.
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="card shadow mt-4">
+                    <div class="card-header bg-info text-white">
+                        <h4 class="mb-0">Common Scam Indicators</h4>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item"><i class="fas fa-exclamation-triangle text-warning me-2"></i>
+                                Requests for payment or personal financial information</li>
+                            <li class="list-group-item"><i class="fas fa-exclamation-triangle text-warning me-2"></i>
+                                Poor grammar and spelling mistakes</li>
+                            <li class="list-group-item"><i class="fas fa-exclamation-triangle text-warning me-2"></i>
+                                Unrealistically high salaries for simple work</li>
+                            <li class="list-group-item"><i class="fas fa-exclamation-triangle text-warning me-2"></i> No
+                                company website or verifiable contact information</li>
+                            <li class="list-group-item"><i class="fas fa-exclamation-triangle text-warning me-2"></i>
+                                Urgent hiring with no interview process</li>
+                            <li class="list-group-item"><i class="fas fa-exclamation-triangle text-warning me-2"></i>
+                                Generic email addresses instead of company domains</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
